@@ -1,6 +1,6 @@
 resource "aws_key_pair" "deploy" {
-  key_name = "my-day7-key"
-  public_key = file("${path.module}/my-day7-key.pub")
+  key_name = "my-day8-key"
+  public_key = file("${path.module}/my-day8-key.pub")
 }
 
 resource "aws_instance" "compute" {
@@ -10,10 +10,10 @@ resource "aws_instance" "compute" {
     key_name = aws_key_pair.deploy.id
     vpc_security_group_ids = [var.security_group_id]
 
-    user_data = file("${path.root}/nginx.sh")
+    user_data = file("${path.root}/docker_install.sh")
   
     tags = {
-        Name = "Day07 Project Ec2 Instance"
+        Name = "Day08 Project Ec2 Instance"
     }
     
 }
